@@ -80,9 +80,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:end;justify-c
 footer h2{color:var(--silk)}
 footer p{margin:0;color:#dfe7dd}
 .links{display:flex;flex-wrap:wrap;gap:12px}
-.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--cu);color:#1b1206;text-decoration:none;font-weight:600}
+.links a,.links button{font:inherit;border:0;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--cu);color:#1b1206;text-decoration:none;font-weight:600}
 .links a.ghost{background:transparent;border:1px solid #ffffff60;color:var(--silk)}
-.links a:hover,.links a:focus-visible{filter:brightness(1.1);outline:2px solid #ffd29e;outline-offset:2px}
+.links a:hover,.links a:focus-visible,.links button:hover,.links button:focus-visible{filter:brightness(1.1);outline:2px solid #ffd29e;outline-offset:2px}
 .small{font-size:13px;color:#c5d3c9;margin-top:14px}
 @media(max-width:900px){.proj{grid-template-columns:80px minmax(0,1fr)}.spec{grid-column:2}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.hero .top{grid-template-columns:minmax(0,1fr)}.fig{min-height:420px}.proj{grid-template-columns:minmax(0,1fr)}.spec{grid-column:auto}.ref{font-size:28px}.tl li{grid-template-columns:minmax(0,1fr)}nav b{width:100%}}
@@ -246,7 +246,8 @@ footer p{margin:0;color:#dfe7dd}
    <p class="small">batuhanoztoprak94@gmail.com · linkedin.com/in/batuhan-oztoprak</p>
   </div>
   <div class="links">
-   <a href="mailto:batuhanoztoprak94@gmail.com">E-posta gönder</a>
+   <button type="button" id="copyMail" data-mail="batuhanoztoprak94@gmail.com">E-postayı kopyala</button>
+   <a class="ghost" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=batuhanoztoprak94@gmail.com">Gmail ile yaz</a>
    <a class="ghost" href="https://www.linkedin.com/in/batuhan-oztoprak">LinkedIn</a>
   </div>
  </div>
@@ -304,6 +305,8 @@ const draw=()=>{
  s.innerHTML=o;
 };
 const ro=new ResizeObserver(draw);ro.observe(s);
+const cm=document.getElementById('copyMail');
+cm.addEventListener('click',async()=>{const m=cm.dataset.mail;let ok=false;try{await navigator.clipboard.writeText(m);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=m;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(_){}}cm.textContent=ok?'Kopyalandı ✓':m;setTimeout(()=>cm.textContent='E-postayı kopyala',2500)});
 s.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=e.target.closest('a');if(a)location.hash=a.getAttribute('href').slice(1)}});
 }
 </script>
