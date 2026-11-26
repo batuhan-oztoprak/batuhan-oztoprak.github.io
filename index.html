@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batuhan Öztoprak Portfolyo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a hardware engineer's portfolio shown to recruiters, calm and exact
+   IDEA a printed circuit board: solder-mask green, copper traces, silkscreen labels, ref designators
+   PICTURE a drawn PCB where each project is a component footprint joined by copper traces
+   COLOUR solder-mask green ground up top, silkscreen white, copper accent; white pages below
+   TYPE Barlow Semi Condensed (silkscreen-like) + Inter
+   LAYOUT name across the top, board full width beneath; phone: board becomes a 2x2 grid */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1712);--ink:light-dark(#10201a,#e6eee9);--mute:light-dark(#4d5e57,#a3b3ac);--line:light-dark(#dfe5e1,#22352c);--card:light-dark(#f4f7f5,#13231b);--mask:#0f4a30;--mask2:#0b3a25;--silk:#f3f1e6;--cu:#d48a3a;--cu2:#b8722a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Inter,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--mask2);color:var(--silk);padding:10px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+nav b{font-family:"Barlow Semi Condensed",sans-serif;font-size:19px;font-weight:600;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;opacity:.85;padding:6px 0}
+nav a:hover,nav a:focus-visible{opacity:1;color:#ffd29e}
+.hero{background:var(--mask);color:var(--silk)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:28px}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:700}
+.hero .role{font-size:20px;color:#ffd29e;margin-top:10px;font-weight:500}
+.hero p{margin:0;font-size:16.5px;color:#dfe7dd;max-width:60ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:16px}
+.facts span{border:1px solid #ffffff40;border-radius:4px;padding:3px 10px;font-size:14px;white-space:nowrap}
+.fig{position:relative;min-height:300px;border-radius:14px;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig a{cursor:pointer}
+.fig a:focus-visible rect.body{stroke:#ffd29e;stroke-width:3}
+h2{font-size:clamp(32px,4vw,44px);margin-bottom:8px}
+.lede{color:var(--mute);margin:0 0 28px;max-width:70ch}
+.proj{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,.8fr);gap:8px 32px;padding:28px 0;border-top:1px solid var(--line)}
+.proj:last-child{border-bottom:1px solid var(--line)}
+.ref{font-family:"Barlow Semi Condensed",sans-serif;font-size:40px;font-weight:700;color:var(--cu2);line-height:1}
+.proj h3{font-size:28px;font-weight:600;margin-bottom:8px}
+.proj p{margin:0 0 10px}
+.proj ul{margin:0;padding-left:18px}
+.proj li{margin-bottom:6px}
+.spec{background:var(--card);border-radius:10px;padding:16px 18px;align-self:start}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:-4px -4px 16px}
+.shots figure{margin:0}
+.shots img,.shots video{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#20302a}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.gal figure{margin:0}
+.gal img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:#111}
+.gal figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.shots figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.spec dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px}
+.spec dt{color:var(--mute)}
+.spec dd{margin:0;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-size:13px;background:color-mix(in srgb,var(--cu) 16%,transparent);color:var(--ink);border-radius:4px;padding:2px 8px}
+.alt{background:var(--card)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 18px;padding:16px 0;border-top:1px solid var(--line)}
+.tl time{color:var(--mute);font-size:15px;white-space:nowrap}
+.tl h3{font-size:22px;font-weight:600}
+.tl .org{color:var(--cu2);font-weight:500;font-size:15px;margin:2px 0 6px}
+.tl p{margin:0;font-size:15.5px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.sk{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.sk h3{font-size:20px;font-weight:600;margin-bottom:6px}
+.sk p{margin:0;font-size:15px;color:var(--mute)}
+footer{background:var(--mask);color:var(--silk)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:end;justify-content:space-between}
+footer h2{color:var(--silk)}
+footer p{margin:0;color:#dfe7dd}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--cu);color:#1b1206;text-decoration:none;font-weight:600}
+.links a.ghost{background:transparent;border:1px solid #ffffff60;color:var(--silk)}
+.links a:hover,.links a:focus-visible{filter:brightness(1.1);outline:2px solid #ffd29e;outline-offset:2px}
+.small{font-size:13px;color:#c5d3c9;margin-top:14px}
+@media(max-width:900px){.proj{grid-template-columns:80px minmax(0,1fr)}.spec{grid-column:2}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero .top{grid-template-columns:minmax(0,1fr)}.fig{min-height:420px}.proj{grid-template-columns:minmax(0,1fr)}.spec{grid-column:auto}.ref{font-size:28px}.tl li{grid-template-columns:minmax(0,1fr)}nav b{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Batuhan Öztoprak</b><a href="#projeler">Projeler</a><a href="#lab">Testler</a><a href="#akademik">Akademik</a><a href="#deneyim">Deneyim</a><a href="#beceriler">Beceriler</a><a href="#iletisim">İletişim</a></div></nav>
+
+<header class="hero band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Batuhan Öztoprak</h1>
+    <div class="role">Elektrik-Elektronik Mühendisi · Donanım ve gömülü sistemler</div>
+   </div>
+   <div>
+    <p>Devreyi şemadan layout'a, prototipten laboratuvar doğrulamasına kadar uçtan uca yürütüyorum. Güç elektroniği, KiCad ile PCB tasarımı ve STM32 üzerinde bare-metal C ile çalışıyorum.</p>
+    <div class="facts"><span>Adana</span><span>NEÜ YL öğrencisi</span><span>Lisans GPA 3,32</span><span>Türkçe, İngilizce B1</span></div>
+   </div>
+  </div>
+  <div class="fig" id="board" role="img" aria-label="Projelerin bir baskı devre kartı üzerinde bileşen olarak gösterildiği çizim"><svg id="pcb"></svg></div>
+ </div>
+</header>
+
+<section class="band" id="projeler">
+ <div class="wrap">
+  <h2>Projeler</h2>
+  <p class="lede">Her projede tasarımı, üretimi ve testi kendim yaptım. Kart üzerindeki etiketler aşağıdaki projelere karşılık geliyor.</p>
+
+  <article class="proj" id="bms">
+   <div class="ref">U1</div>
+   <div>
+    <h3>4S Li-ion Batarya Yönetim Sistemi</h3>
+    <p>4 hücreli lityum paketler için ölçüm, koruma ve dengelemeyi yapan kartı ve gömülü yazılımını sıfırdan tasarladım.</p>
+    <ul>
+     <li>L9961 analog ön uç ve STM32G031C8T6 ile donanım ve iki katmanlı PCB tasarımı, 10 mΩ şant ile akım ölçümü</li>
+     <li>Bare-metal C ile aşırı akım, aşırı gerilim, kısa devre ve sıcaklık korumaları; kısa devre sonrası kilitleme ve UART üzerinden kurtarma</li>
+     <li>Pasif hücre dengeleme, yazılımsal soft-start ve ADC gürültüsüne karşı ardışık hata sayacı ile filtreleme</li>
+     <li>48 baytlık, CRC16-CCITT korumalı ikili UART telemetri çerçevesi; verileri micro-ROS ile ROS2'ye yayınlama</li>
+    </ul>
+   </div>
+   <div class="spec"><div class="shots"><figure><img src="img/bms-foto.jpg" alt="Üretilmiş kırmızı BMS kartı, batarya kablolarıyla" loading="lazy"><figcaption>Üretilen kart</figcaption></figure><figure><img src="img/bms-render.jpg" alt="BMS kartının KiCad 3D görünümü" loading="lazy"><figcaption>KiCad 3D görünüm</figcaption></figure></div><dl><dt>Hücre</dt><dd>4S Li-ion</dd><dt>AFE</dt><dd>ST L9961</dd><dt>MCU</dt><dd>STM32G031C8T6</dd><dt>Araçlar</dt><dd>KiCad, STM32CubeIDE</dd></dl>
+    <div class="tags"><span>BMS</span><span>Bare-metal C</span><span>CRC16</span><span>micro-ROS</span></div></div>
+  </article>
+
+  <article class="proj" id="buck">
+   <div class="ref">U2</div>
+   <div>
+    <h3>Yüksek Güçlü Buck SMPS</h3>
+    <p>Endüstriyel uygulamalar için geniş giriş aralığından 5 V / 5 A çıkış veren anahtarlamalı güç kaynağı.</p>
+    <ul>
+     <li>Topoloji, komponent seçimi ve ısı yönetimi stratejisi</li>
+     <li>KiCad ile çok katmanlı PCB: şemadan layout'a, DFM kurallarına uygun üretim dosyalarına kadar</li>
+     <li>Prototipin osiloskop ve lojik analizörle doğrulanması, sinyal bütünlüğü analizi ve hata ayıklama</li>
+    </ul>
+   </div>
+   <div class="spec"><div class="shots"><figure><img src="img/buck-render.jpg" alt="Buck SMPS kartının KiCad 3D görünümü" loading="lazy"><figcaption>KiCad 3D görünüm</figcaption></figure></div><dl><dt>Giriş</dt><dd>70 V'a kadar</dd><dt>Çıkış</dt><dd>5 V / 5 A</dd><dt>PCB</dt><dd>Çok katmanlı, KiCad</dd><dt>Test</dt><dd>Osiloskop, lojik analizör</dd></dl>
+    <div class="tags"><span>Güç elektroniği</span><span>Isı yönetimi</span><span>DFM</span></div></div>
+  </article>
+
+  <article class="proj" id="diyot">
+   <div class="ref">D1</div>
+   <div>
+    <h3>Yüksek Verimli İdeal Diyot Devresi</h3>
+    <p>Ters kutup koruması sağlarken klasik diyottaki gerilim düşümünü ve güç kaybını en aza indiren MOSFET tabanlı devre.</p>
+    <ul>
+     <li>MOSFET anahtarlama mimarisi ve kontrolcü entegre ile tasarım</li>
+     <li>Kararlılığın önce LTSpice'ta simülasyonu, ardından prototip üretimi ve laboratuvarda elektriksel doğrulama</li>
+    </ul>
+   </div>
+   <div class="spec"><div class="shots"><figure><img src="img/diyot-render.jpg" alt="Paralel MOSFET'li ideal diyot kartının KiCad 3D görünümü" loading="lazy"><figcaption>KiCad 3D görünüm</figcaption></figure></div><dl><dt>Amaç</dt><dd>Ters kutup koruması</dd><dt>Anahtar</dt><dd>MOSFET</dd><dt>Simülasyon</dt><dd>LTSpice</dd></dl>
+    <div class="tags"><span>Güç yolu</span><span>Simülasyon</span><span>Prototip</span></div></div>
+  </article>
+
+  <article class="proj" id="robot">
+   <div class="ref">U3</div>
+   <div>
+    <h3>ROS2 Tabanlı Otonom Mobil Robot</h3>
+    <p>STM32 ve Jetson TX2 Nano'yu micro-ROS ile birleştiren, otonom navigasyon yapabilen mobil robot.</p>
+    <ul>
+     <li>AMCL lokalizasyonu ile slam_toolbox Lifelong Mapping arasında geçiş yapan lifecycle iş akışı; harita çerçevesi tutarlılığı ve servis senkronizasyonu üzerine sistematik hata ayıklama</li>
+     <li>Nucleo-F446RE üzerinde micro-ROS köprü node'u: lidar, enkoder ve BMS verilerinin gerçek zamanlı aktarımı (BatteryState, Vector3)</li>
+    </ul>
+   </div>
+   <div class="spec"><div class="shots"><figure><img src="img/robot.jpg" alt="Robotun üstten görünümü: lidar, Jetson taşıyıcı kartı, Nucleo-F446RE ve BMS kartı" loading="lazy"><figcaption>Robot: lidar, Jetson, Nucleo ve BMS</figcaption></figure><figure><img src="img/lidar.jpg" alt="Lidar tarama verisinin kutupsal grafiği" loading="lazy"><figcaption>Python ile lidar verisi görselleştirme</figcaption></figure><figure><video src="img/rviz.mp4" autoplay muted loop playsinline aria-label="RViz üzerinde canlı lidar taraması"></video><figcaption>RViz'de canlı /scan verisi</figcaption></figure></div><dl><dt>Ana bilgisayar</dt><dd>Jetson TX2 Nano</dd><dt>MCU</dt><dd>STM32 Nucleo-F446RE</dd><dt>Yazılım</dt><dd>ROS2, micro-ROS, RViz</dd></dl>
+    <div class="tags"><span>ROS2</span><span>SLAM</span><span>Gerçek zamanlı</span></div></div>
+  </article>
+ </div>
+</section>
+
+<section class="band alt" id="lab">
+ <div class="wrap">
+  <h2>Laboratuvarda doğrulama</h2>
+  <p class="lede">Tasarımları üretimden sonra osiloskop ve programlanabilir elektronik yük ile test ediyorum. Aşağıda bu ölçümlerden örnekler var.</p>
+  <div class="gal">
+   <figure><img src="img/scope1.jpg" alt="Rigol osiloskopta anahtarlama geçişi ve sönümlenen salınım" loading="lazy"><figcaption>Anahtarlama anında geçiş ve sönümlenme, 500 ns yakınlaştırma</figcaption></figure>
+   <figure><img src="img/scope2.jpg" alt="Rigol osiloskopta düşen kenar ve ardından gelen salınım" loading="lazy"><figcaption>Kesme anında düşen kenar ve ringing</figcaption></figure>
+   <figure><img src="img/scope3.jpg" alt="Rigol osiloskopta gecikmeli zaman tabanıyla yakınlaştırılmış geçiş" loading="lazy"><figcaption>Aynı olayın 2 µs yakınlaştırmalı görünümü</figcaption></figure>
+   <figure><img src="img/yuk.jpg" alt="Multicomp Pro programlanabilir DC elektronik yük ekranı, CR modu 0,2 ohm" loading="lazy"><figcaption>Elektronik yük ile CR modunda (0,2 Ω) test</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="akademik">
+ <div class="wrap two">
+  <div>
+   <h2>Akademik çalışmalar</h2>
+   <p class="lede">Necmettin Erbakan Üniversitesi'nde yüksek lisansa devam ediyorum. Derslerde sinyal işleme, haberleşme ve tahmin algoritmaları üzerine MATLAB ve Python ile çalışıyorum.</p>
+  </div>
+  <ul class="tl">
+   <li><time>Kablosuz haberleşme</time><div><h3>Çok kullanıcılı zamanlama</h3><p>MATLAB ile Round Robin, Max-SNR ve fırsatçı zamanlama algoritmalarının, alıcı çeşitlemesinin ve Nakagami-m sönümlemeli kanalların benzetimi.</p></div></li>
+   <li><time>Tahmin algoritmaları</time><div><h3>Rüzgâr enerjisi tahmini</h3><p>TEİAŞ verisiyle regresyon, hareketli ortalama, bulanık mantık (Mamdani) ve ANFIS modelleri; MAPE ile karşılaştırma.</p></div></li>
+   <li><time>Araştırma yöntemleri</time><div><h3>Sensör füzyonu anomali tespiti</h3><p>Otonom araçlarda sensör füzyonu verilerinde anomali tespiti üzerine araştırma önerisi.</p></div></li>
+  </ul>
+ </div>
+</section>
+
+<section class="band alt" id="deneyim">
+ <div class="wrap two">
+  <div>
+   <h2>Deneyim</h2>
+   <ul class="tl">
+    <li><time>Tem 2026 – Ağu 2026</time><div><h3>Elektrik Elektronik Mühendisi</h3><div class="org">ELMAN Teknoloji Ltd.</div><p>SMD komponent lehimleme, MCU tabanlı kartlar ve gömülü sistem çalışmaları.</p></div></li>
+    <li><time>Eyl 2025 – May 2026</time><div><h3>Donanım Tasarım Stajyeri</h3><div class="org">Elfatek Elektronik, Konya</div><p>Endüstriyel PCB tasarım döngüsünde KiCad ile revizyonlar; güç elektroniği kartlarında doğrulama testleri ve hata ayıklama.</p></div></li>
+    <li><time>Ağu 2025</time><div><h3>Donanım / Yazılım Tasarım Stajyeri</h3><div class="org">Eltassan</div><p>Donanım ve gömülü yazılım geliştirme süreçlerinde prototipten teste kadar destek.</p></div></li>
+   </ul>
+  </div>
+  <div>
+   <h2>Eğitim</h2>
+   <ul class="tl">
+    <li><time>2026 – devam</time><div><h3>Yüksek Lisans</h3><div class="org">Necmettin Erbakan Üniversitesi</div><p>Elektrik-Elektronik Mühendisliği</p></div></li>
+    <li><time>2022 – 2026</time><div><h3>Lisans, GPA 3,32 / 4,00</h3><div class="org">Necmettin Erbakan Üniversitesi</div><p>Elektrik-Elektronik Mühendisliği</p></div></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="beceriler">
+ <div class="wrap">
+  <h2>Beceriler</h2>
+  <p class="lede">Günlük olarak kullandığım araçlar ve platformlar.</p>
+  <div class="skills">
+   <div class="sk"><h3>PCB tasarımı</h3><p>KiCad (şema ve layout), çok katmanlı kartlar, güç düzlemleri, EMI/EMC odaklı yerleşim, DFM</p></div>
+   <div class="sk"><h3>Güç elektroniği</h3><p>Buck/Boost SMPS, MOSFET anahtarlama, ideal diyot, BMS</p></div>
+   <div class="sk"><h3>Gömülü yazılım</h3><p>C (bare-metal), FreeRTOS, STM32CubeIDE, HAL/LL, micro-ROS</p></div>
+   <div class="sk"><h3>Mikrodenetleyiciler</h3><p>STM32 (G0, F4), ESP32, Nucleo platformları</p></div>
+   <div class="sk"><h3>Haberleşme</h3><p>UART, SPI, I2C; CAN bus (temel bilgi)</p></div>
+   <div class="sk"><h3>Robotik</h3><p>ROS2, micro-ROS, RViz, slam_toolbox, TurtleBot</p></div>
+   <div class="sk"><h3>Simülasyon ve analiz</h3><p>MATLAB / Simulink, Python, LTSpice, Proteus</p></div>
+   <div class="sk"><h3>Laboratuvar</h3><p>Osiloskop, lojik analizör, SMD/THT lehimleme, kart seviyesinde hata ayıklama</p></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band" id="iletisim">
+ <div class="wrap">
+  <div>
+   <h2>İletişim</h2>
+   <p>Donanım, gömülü sistemler ve sinyal işleme pozisyonlarına açığım.</p>
+   <p class="small">batuhanoztoprak94@gmail.com · linkedin.com/in/batuhan-oztoprak</p>
+  </div>
+  <div class="links">
+   <a href="mailto:batuhanoztoprak94@gmail.com">E-posta gönder</a>
+   <a class="ghost" href="https://www.linkedin.com/in/batuhan-oztoprak">LinkedIn</a>
+  </div>
+ </div>
+</footer>
+
+<script>
+{
+const parts=[
+ {r:'U1',n:'4S BMS',s:'L9961 + STM32G0',h:'#bms'},
+ {r:'U2',n:'Buck SMPS',s:'70 V → 5 V / 5 A',h:'#buck'},
+ {r:'D1',n:'İdeal Diyot',s:'MOSFET, LTSpice',h:'#diyot'},
+ {r:'U3',n:'ROS2 Robot',s:'micro-ROS, Jetson',h:'#robot'}
+];
+const s=document.getElementById('pcb');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const narrow=W<620,cols=narrow?2:4,rows=narrow?2:1;
+ const mx=narrow?18:40,top=narrow?44:56,bus=H-(narrow?52:60);
+ const gap=narrow?14:28;
+ const cw=(W-2*mx-gap*(cols-1))/cols;
+ const ch=Math.min(narrow?120:150,(bus-top-30-(rows-1)*gap*2)/rows);
+ let o='';
+ o+=`<defs><linearGradient id="mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14603f"/><stop offset="1" stop-color="#0d4229"/></linearGradient><linearGradient id="ic" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a2a"/><stop offset="1" stop-color="#151515"/></linearGradient></defs>`;
+ o+=`<rect width="${W}" height="${H}" fill="url(#mk)"/>`;
+ let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ for(let i=0;i<Math.round(W/22);i++){const x=rnd()*W,y=top-20+rnd()*(H-top);o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="none" stroke="#d48a3a" stroke-opacity=".35" stroke-width="1.6"/>`}
+ for(let i=0;i<6;i++){const y=top+12+i*((bus-top)/6);o+=`<path d="M0 ${y.toFixed(1)} H${(W*.06).toFixed(1)} l14 14 H${(W*.11).toFixed(1)}" stroke="#2c7a55" stroke-width="3" fill="none" opacity=".55"/>`}
+ [[14,14],[W-14,14],[14,H-14],[W-14,H-14]].forEach(([x,y])=>o+=`<circle cx="${x}" cy="${y}" r="7" fill="#c9a46a"/><circle cx="${x}" cy="${y}" r="3.5" fill="#0b2a1c"/>`);
+ o+=`<text x="${mx}" y="${narrow?28:34}" fill="#f3f1e6" font-family="Barlow Semi Condensed,sans-serif" font-size="14" font-weight="600" opacity=".8">BO-PORTFOLYO  REV 2026</text>`;
+ o+=`<path d="M${mx} ${bus} H${W-mx}" stroke="#d48a3a" stroke-width="5" stroke-linecap="round"/>`;
+ const jx=W-mx-(narrow?96:150),jw=narrow?96:150;
+ o+=`<rect x="${jx}" y="${bus+10}" width="${jw}" height="${narrow?26:32}" rx="3" fill="#e9e6d6"/>`;
+ const pins=narrow?6:9;for(let i=0;i<pins;i++){o+=`<rect x="${(jx+8+i*((jw-16)/pins)).toFixed(1)}" y="${bus+14}" width="${((jw-16)/pins-4).toFixed(1)}" height="${narrow?18:24}" fill="#c9a46a"/>`}
+ o+=`<text x="${jx-8}" y="${bus+(narrow?28:32)}" text-anchor="end" fill="#f3f1e6" font-family="Barlow Semi Condensed,sans-serif" font-size="14" font-weight="600">J1 İletişim</text>`;
+ parts.forEach((p,i)=>{
+  const c=i%cols,r=Math.floor(i/cols);
+  const x=mx+c*(cw+gap),y=top+r*(ch+gap*2);
+  const cx=x+cw/2;
+  const tx=cx+(narrow?(c?-cw*.25:cw*.25):0);
+  o+=`<path d="M${tx.toFixed(1)} ${y+ch} V${bus}" stroke="#d48a3a" stroke-width="3.5"/><circle cx="${tx.toFixed(1)}" cy="${bus}" r="6" fill="#d48a3a"/><circle cx="${tx.toFixed(1)}" cy="${bus}" r="2.5" fill="#0d4229"/>`;
+  if(narrow&&r===0){}
+  o+=`<a href="${p.h}" tabindex="0" aria-label="${p.r} ${p.n}">`;
+  const np=Math.max(3,Math.floor(cw/22));
+  for(let k=0;k<np;k++){const px=x+12+k*((cw-24)/np)+((cw-24)/np-8)/2;o+=`<rect x="${px.toFixed(1)}" y="${y-7}" width="8" height="9" fill="#c9a46a"/><rect x="${px.toFixed(1)}" y="${y+ch-2}" width="8" height="9" fill="#c9a46a"/>`}
+  o+=`<rect x="${x+5}" y="${y+5}" width="${cw}" height="${ch}" rx="6" fill="#06180f" opacity=".45"/>`;
+  o+=`<rect class="body" x="${x}" y="${y}" width="${cw}" height="${ch}" rx="6" fill="url(#ic)" stroke="#3a3a3a"/>`;
+  o+=`<rect x="${x+1}" y="${y+1}" width="${cw-2}" height="3" rx="2" fill="#ffffff" opacity=".12"/>`;
+  o+=`<circle cx="${x+14}" cy="${y+16}" r="4" fill="#3d3d3d"/>`;
+  o+=`<text x="${x+cw-12}" y="${y+22}" text-anchor="end" fill="#d48a3a" font-family="Barlow Semi Condensed,sans-serif" font-size="15" font-weight="700">${p.r}</text>`;
+  o+=`<text x="${x+14}" y="${y+ch*.58}" fill="#f3f1e6" font-family="Barlow Semi Condensed,sans-serif" font-size="${narrow?19:Math.min(26,cw/7.5)}" font-weight="600">${p.n}</text>`;
+  o+=`<text x="${x+14}" y="${y+ch*.58+(narrow?22:26)}" fill="#bdbdb2" font-family="Inter,sans-serif" font-size="14">${narrow?p.s.split(',')[0]:p.s}</text>`;
+  o+=`</a>`;
+ });
+ o+=`<circle class="pulse" r="5" fill="#ffd29e"><animateMotion dur="5s" repeatCount="indefinite" path="M${mx} ${bus} H${W-mx}"/></circle>`;
+ s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+s.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=e.target.closest('a');if(a)location.hash=a.getAttribute('href').slice(1)}});
+}
+</script>
+</body>
+</html>
